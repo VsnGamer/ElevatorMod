@@ -23,11 +23,12 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -51,8 +52,8 @@ public abstract class ElevatorBlockBase extends HorizontalDirectionalBlock imple
             Supplier<BlockEntityType<? extends ElevatorBlockEntityBase>> type,
             Properties props
     ) {
-        super(props.mapColor(color)
-                .sound(SoundType.WOOL)
+        super(props.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
+                .sound(BlockSoundSets.WOOL)
                 .strength(0.8F)
                 .dynamicShape()
                 .noOcclusion()

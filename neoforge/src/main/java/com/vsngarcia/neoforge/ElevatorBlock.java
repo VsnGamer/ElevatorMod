@@ -7,6 +7,7 @@ import com.vsngarcia.neoforge.init.Registry;
 import com.vsngarcia.neoforge.tile.ElevatorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -15,8 +16,8 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.SignalGetter;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
 
@@ -34,7 +35,7 @@ public class ElevatorBlock extends ElevatorBlockBase {
 
     @Override
     protected void openMenu(Player player, ElevatorBlockEntityBase tile, BlockPos pos) {
-        player.openMenu(tile, pos);
+        player.openMenu(tile);
     }
 
     @Override
@@ -147,9 +148,9 @@ public class ElevatorBlock extends ElevatorBlockBase {
     }
 
     @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
         return getHeldState(level, pos)
-            .map(s -> s.getSoundType(level, pos, entity))
-            .orElse(super.getSoundType(state, level, pos, entity));
+            .map(s -> s.getSoundsKey(level, pos, entity))
+            .orElse(super.getSounds(state, level, pos, entity));
     }
 }

@@ -34,8 +34,8 @@ class FacingButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        if (isHoveredOrFocused() && active) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        if (isHighlighted() && active) {
             graphics.fill(getX(), getY(), getX() + width, getY() + height, 0x80FFFFFF);
         }
 

@@ -6,6 +6,7 @@ import com.vsngarcia.neoforge.client.render.ElevatorBakedModel;
 import com.vsngarcia.neoforge.init.Registry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.Connection;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +28,11 @@ public class ElevatorBlockEntity extends ElevatorBlockEntityBase {
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
         return new ElevatorContainer(Registry.ELEVATOR_CONTAINER.get(), id, worldPosition, player);
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buf) {
+        buf.writeBlockPos(worldPosition);
     }
 
     @Override

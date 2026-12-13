@@ -12,7 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -67,7 +67,7 @@ public class ElevatorScreen extends AbstractContainerScreen<ElevatorContainer> {
                         tile.getBlockPos()
                 )))
                 .build();
-        hideArrowButton.visible = tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL);
+        hideArrowButton.setVisible(tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL));
         addRenderableWidget(hideArrowButton);
 
         // Directional controller
@@ -80,7 +80,7 @@ public class ElevatorScreen extends AbstractContainerScreen<ElevatorContainer> {
         );
         facingController.getButtons().forEach(this::addRenderableWidget);
         facingController.getButtons().forEach(button -> {
-            button.visible = tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL);
+            button.setVisible(tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL));
             button.active = tile.getBlockState().getValue(ElevatorBlockBase.FACING) != button.direction;
         });
 
@@ -103,22 +103,22 @@ public class ElevatorScreen extends AbstractContainerScreen<ElevatorContainer> {
         dirButton.selected = tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL);
 
         facingController.getButtons().forEach(button -> {
-            button.visible = tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL);
+            button.setVisible(tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL));
             button.active = tile.getBlockState().getValue(ElevatorBlockBase.FACING) != button.direction;
         });
 
-        hideArrowButton.visible = tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL);
+        hideArrowButton.setVisible(tile.getBlockState().getValue(ElevatorBlockBase.DIRECTIONAL));
         hideArrowButton.selected = !tile.getBlockState().getValue(ElevatorBlockBase.SHOW_ARROW);
 
         resetCamoButton.active = tile.getHeldState() != null;
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             GUI_TEXTURE,
             (this.width - this.imageWidth) / 2,
             (this.height - this.imageHeight) / 2,
@@ -132,7 +132,7 @@ public class ElevatorScreen extends AbstractContainerScreen<ElevatorContainer> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(font, title, 8, 8, 0xFFE0E0E0);
     }
 }
