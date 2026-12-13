@@ -15,14 +15,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.Rotation;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Collections;
@@ -31,6 +33,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 
+@Mod(value = ElevatorMod.ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = ElevatorMod.ID, value = Dist.CLIENT)
 public class ClientRegistry {
     public static final Map<Direction, StandaloneModelKey<BlockStateModel>> ARROW_MODEL_KEYS = Direction.Plane.HORIZONTAL.stream()
@@ -39,10 +42,10 @@ public class ClientRegistry {
             dir -> new StandaloneModelKey<>(() -> "arrow_" + dir.getSerializedName())
         ));
 
-    @SubscribeEvent
-    public static void onMenuScreensRegistry(RegisterMenuScreensEvent e) {
-        e.register(
-            Registry.ELEVATOR_CONTAINER.get(),
+    public ClientRegistry(IEventBus modEventBus) {
+        var menuScreens = DependentDeferredRegister.createMenuScreens(ElevatorMod.ID);
+        menuScreens.registerScreen(
+            Registry.ELEVATOR_CONTAINER,
             (ElevatorContainer container, Inventory inv, Component title) -> new ElevatorScreen(
                 container,
                 inv,
@@ -50,6 +53,7 @@ public class ClientRegistry {
                 ClientPacketDistributor::sendToServer
             )
         );
+        menuScreens.register(modEventBus);
     }
 
     @SubscribeEvent

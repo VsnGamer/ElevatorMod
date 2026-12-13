@@ -3,10 +3,10 @@ package com.vsngarcia.fabric;
 import com.vsngarcia.Config;
 import com.vsngarcia.ElevatorMod;
 import com.vsngarcia.fabric.network.NetworkHandler;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
-import net.neoforged.fml.config.ModConfig;
 
 public final class ElevatorModFabric implements ModInitializer {
     @Override
@@ -20,7 +20,7 @@ public final class ElevatorModFabric implements ModInitializer {
         FabricRegistry.init();
         NetworkHandler.init();
 
-        ConfigRegistry.INSTANCE.register(ElevatorMod.ID, ModConfig.Type.SERVER, Config.SPEC);
+        ConfigRegistry.INSTANCE.register(ElevatorMod.ID, ModConfig.Type.SYNCED, Config.SPEC);
         ModConfigEvents.reloading(ElevatorMod.ID).register(cfg -> ElevatorMod.LOGGER.info("Config reloaded"));
     }
 }

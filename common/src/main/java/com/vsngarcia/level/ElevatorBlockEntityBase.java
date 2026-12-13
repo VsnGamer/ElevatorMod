@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.vsngarcia.ElevatorBlockBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -49,7 +49,7 @@ public abstract class ElevatorBlockEntityBase extends BlockEntity implements Men
         heldState = valueInput.read("held_id", HELD_STATE_CODEC).orElse(null);
 
         if (level != null && level.isClientSide()) {
-            level.sendBlockUpdated(getBlockPos(), null, null, 0);
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 0);
             level.getLightEngine().checkBlock(getBlockPos());
         }
     }
@@ -62,7 +62,7 @@ public abstract class ElevatorBlockEntityBase extends BlockEntity implements Men
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider holder) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider holder) {
         return saveCustomOnly(holder);
     }
 

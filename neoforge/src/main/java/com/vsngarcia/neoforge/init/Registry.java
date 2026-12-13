@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -62,7 +63,7 @@ public class Registry {
             Registries.MENU,
             ElevatorMod.ID
     );
-    public static Supplier<MenuType<ElevatorContainer>> ELEVATOR_CONTAINER = null;
+    public static DeferredHolder<MenuType<?>, MenuType<ElevatorContainer>> ELEVATOR_CONTAINER = null;
 
     static {
         ELEVATOR_CONTAINER = CONTAINERS.register(
